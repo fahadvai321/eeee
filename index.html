@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact Form</title>
+</head>
+<body>
+  <h2>Send Message</h2>
+  <form name="submit-to-google-sheet">
+  <input name="Name" type="text" placeholder="আপনার নাম" required>
+  <input name="Email" type="email" placeholder="ইমেইল আইডি" required>
+  <textarea name="Message" placeholder="আপনার বার্তা"></textarea>
+  <button type="submit">জমা দিন</button>
+</form>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbw1vRJ2rJY6fJUZisWxcHDC3w7fOneijWUK2-UD0mcx-qIcI80uI6N1iJ0tIdNBLSSR/exec'
+  const form = document.forms['submit-to-google-sheet']
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => alert("ধন্যবাদ! আপনার তথ্য জমা হয়েছে।"))
+      .catch(error => console.error('Error!', error.message))
+  })
+</script>
+</body>
+</html>
